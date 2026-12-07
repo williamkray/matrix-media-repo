@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+* Concurrent remote media downloads no longer fail with HTTP 500 when the media already has a `restricted_media` entry.
 * Fixed a goroutine leak where federated media download goroutines could block indefinitely. Federated requests now run independently of the requesting client (bounded by `timeouts.federationTimeoutSeconds`) so that concurrent requests can share them, and abandoned results are cleaned up.
 * Downloads served from S3 are no longer aborted about 20 seconds after the request started.
 * Fixed goroutine leaks caused by S3 objects (minio-go starts a goroutine per `GetObject` that only exits on `Close`) not being closed on error paths: multipart federation responses, thumbnail generation, `Range` error handling, `/info`, download/thumbnail pipeline error paths, and the quarantined-after-download case.
